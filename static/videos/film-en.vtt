@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.590 --> 00:00:03.167
+Imagine directing a digital character.
+
+00:00:03.182 --> 00:00:04.774
+You might start with a sentence.
+
+00:00:05.733 --> 00:00:07.973
+Walk in a circle, with your hands up.
+
+00:00:07.988 --> 00:00:10.013
+The words describe a whole sequence.
+
+00:00:10.567 --> 00:00:13.163
+Now, give the character a piece of music.
+
+00:00:13.178 --> 00:00:15.573
+Every shift of weight has a place in time.
+
+00:00:16.013 --> 00:00:19.774
+Building one model for text and music raises three challenges.
+
+00:00:20.430 --> 00:00:23.904
+First, each dataset represents motion in its own way.
+
+00:00:23.920 --> 00:00:25.977
+Skeletons and frame rates vary.
+
+00:00:27.417 --> 00:00:30.212
+Second, the character can drift off course.
+
+00:00:30.227 --> 00:00:32.487
+Here, both walks start together,
+
+00:00:32.502 --> 00:00:35.110
+but their endpoints are more than half a meter apart.
+
+00:00:36.230 --> 00:00:37.996
+Third, timing differs.
+
+00:00:38.011 --> 00:00:39.796
+A sentence guides the whole clip.
+
+00:00:39.811 --> 00:00:41.247
+A beat can cue a turn.
+
+00:00:42.390 --> 00:00:46.138
+Our idea is to give motion and music a common time axis.
+
+00:00:46.153 --> 00:00:48.123
+We call it M²Canvas.
+
+00:00:48.700 --> 00:00:51.417
+Read from top to bottom to follow time.
+
+00:00:51.432 --> 00:00:54.165
+Read across a row to see the body at that instant.
+
+00:00:54.733 --> 00:00:57.638
+Neighboring columns trace connected joints.
+
+00:00:57.653 --> 00:01:02.583
+At the edge, two more columns record where the body travels, and which way it faces.
+
+00:01:03.133 --> 00:01:05.810
+We resample each clip onto a square grid.
+
+00:01:05.825 --> 00:01:09.220
+A short gesture and a long walk now fit the same encoder.
+
+00:01:09.800 --> 00:01:12.813
+A variational autoencoder compresses this canvas
+
+00:01:12.828 --> 00:01:16.834
+into a continuous latent grid, sixteen cells on each side.
+
+00:01:17.400 --> 00:01:21.425
+We also supervise changes in root position and velocity.
+
+00:01:21.440 --> 00:01:24.495
+For turns, the direction of rotation matters.
+
+00:01:25.067 --> 00:01:29.691
+From +179° to −179°,
+
+00:01:29.706 --> 00:01:34.113
+the short turn is just 2°. Our heading loss follows that arc.
+
+00:01:34.667 --> 00:01:36.749
+Music gets its own canvas.
+
+00:01:36.764 --> 00:01:41.258
+Each row holds audio features sampled at the corresponding moment in the motion.
+
+00:01:41.833 --> 00:01:43.523
+We freeze the autoencoder
+
+00:01:43.538 --> 00:01:47.661
+and train a flow matching Transformer to generate motion from text.
+
+00:01:48.233 --> 00:01:50.845
+Text supplies the overall intent.
+
+00:01:50.860 --> 00:01:56.549
+For dance, cross-attention lets motion tokens draw information from different moments in the music.
+
+00:01:57.100 --> 00:02:01.794
+During music adaptation, one quarter of each batch still comes from text.
+
+00:02:01.808 --> 00:02:04.604
+This lets the model keep practicing both tasks.
+
+00:02:05.167 --> 00:02:09.635
+At inference, we start from noise. Fifty steps refine the latent,
+
+00:02:09.650 --> 00:02:13.560
+then the decoder returns a motion canvas at the requested duration.
+
+00:02:14.423 --> 00:02:17.142
+Watch the hand, the torso, and the feet as
+
+00:02:17.157 --> 00:02:19.576
+the character bends down and stands back up.
+
+00:02:22.400 --> 00:02:25.798
+Now watch the character raise the right arm and point forward.
+
+00:02:27.167 --> 00:02:31.016
+For these next clips, listen to the music that conditioned each dance.
+
+00:02:43.857 --> 00:02:49.702
+On OmniHuMo Music, the model achieves a kinetic FID of 2.61,
+
+00:02:49.717 --> 00:02:53.492
+compared with 18.17 for AnyMo. Lower is better.
+
+00:02:54.357 --> 00:02:57.364
+One canvas for motion. Two ways to direct it.
+
+00:02:57.379 --> 00:02:58.971
+With words, or with music.
