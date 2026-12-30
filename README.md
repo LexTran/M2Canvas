@@ -4,7 +4,7 @@
 
 Lixing Tan, Yanghao Zhou, Kaiwen Sun, Yuting Guo, Qing Xia, Shuai Li, and Aimin Hao
 
-[Project page](https://lextran.github.io/M2Canvas/) · [Paper](https://lextran.github.io/M2Canvas/M2Canvas.pdf) · [Film](https://lextran.github.io/M2Canvas/#film) · [Motion gallery](https://lextran.github.io/M2Canvas/#gallery)
+[Project page](https://lextran.github.io/M2Canvas/) · [Film](https://lextran.github.io/M2Canvas/#film) · [Motion gallery](https://lextran.github.io/M2Canvas/#gallery)
 
 M²Canvas generates full-body motion from a text prompt or a piece of music. Explore six text prompts and eight dances, or watch the three-minute film with English and Simplified Chinese captions. A [bilingual transcript](narration.md) is also available.
 

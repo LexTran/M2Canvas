@@ -21,11 +21,9 @@ svg{display:inline-block;vertical-align:middle;width:20px;height:20px;fill:none;
 .navrow{height:64px;justify-content:space-between;gap:16px}
 .brand,.brand:hover{font:700 23px/1 var(--display);gap:9px;color:var(--ink);text-decoration:none;letter-spacing:-.055em}
 .brand img{display:block}
-.navitems{gap:35px;margin-left:auto;margin-right:27px}
-.navitems a,.topPDF{font-size:14px;font-weight:540;color:#454a5f}
-.navitems a:hover,.navitems a.active,.topPDF:hover{color:var(--page-link);text-decoration:none}
-.topPDF{border-left:1px solid #d9dce5;padding-left:30px}
-.topPDF span{font-size:18px;margin-left:3px}
+.navitems{gap:35px;margin-left:auto}
+.navitems a{font-size:14px;font-weight:540;color:#454a5f}
+.navitems a:hover,.navitems a.active{color:var(--page-link);text-decoration:none}
 .publication{padding:45px 0 34px}
 h1,.wordmark,h2{font-family:var(--display);color:var(--ink);font-weight:700}
 h1{line-height:1.18;font-size:clamp(25px,2.55vw,37px);letter-spacing:-.048em}
@@ -154,7 +152,7 @@ video::cue{font-family:Inter,Han,sans-serif;font-size:78%;background:#070914dc;c
 }
 @media (max-width: 768px){
  .wrap,.prose{width:calc(100% - 44px)}.band .prose{width:100%}
- .mast .navrow{height:54px}.navitems{gap:17px;margin:0}.topPDF{display:none}
+ .mast .navrow{height:54px}.navitems{gap:17px;margin:0}
  .navitems a{font-size:13px}.brand{font-size:19px}.brand img{width:27px}
  .publication{padding:32px 0 27px}.people{font-size:15px}.affils{font-size:12px}
  .resources .button{padding:0 15px;font-size:13px}.resources .button.is-disabled{padding:0 11px}
@@ -171,8 +169,8 @@ video::cue{font-family:Inter,Han,sans-serif;font-size:78%;background:#070914dc;c
  .publication{padding:28px 0 21px}.people{font-size:14px;word-spacing:9px;margin-top:16px}
  .affils{gap:1px 10px;line-height:1.56;margin-top:8px}.affils span{white-space:normal}
  .correspondence{font-size:11px}.resources{gap:7px;margin:14px auto 0;max-width:355px}
- .resources .button,.resources .button.is-disabled{font-size:12px;padding:0 12px;height:34px;gap:5px}
- .resources .button.is-dark{min-width:44%}.resources small{font-size:10px}
+ .resources .button,.resources .button.is-disabled{font-size:12px;padding:0 9px;height:34px;gap:4px}
+ .resources small{font-size:10px}
  .cinema{border-radius:10px}.eyebrow{font-size:2.1cqw}.poster-copy strong{font-size:7.1cqw}
  .playbtn{font-size:3.1cqw;gap:2cqw}.playbtn b{height:7cqw;width:7cqw}.playbtn b svg{width:4cqw;height:4cqw}.playbtn small{font-size:2.2cqw}
  .chapters button{font-size:12px;padding:7px 0 2px}.chapters span{font-size:10px}
@@ -189,7 +187,7 @@ video::cue{font-family:Inter,Han,sans-serif;font-size:78%;background:#070914dc;c
  .bib pre{padding:48px 16px 18px;font-size:12px}.round{width:37px;height:37px}
 }
 @media (max-width: 380px){
- .method-nav button{font-size:11px;padding:0 7px}.resources .button.is-disabled{padding:0 7px}
+ .method-nav button{font-size:11px;padding:0 7px}.resources .button.is-disabled{padding:0 7px}.resources [data-resource="code"] svg{display:none}
  .navitems{gap:10px}.navitems a{font-size:11px}.brand{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
