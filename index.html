@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Temporal Aligned 2D Canvas Representations</title>
-<meta name="citation_title" content="M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Temporal Aligned 2D Canvas Representations">
+<title>M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Time-Aligned 2D Canvas Representations</title>
+<meta name="citation_title" content="M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Time-Aligned 2D Canvas Representations">
 <meta name="citation_author" content="Lixing Tan">
 <meta name="citation_author" content="Yanghao Zhou">
 <meta name="citation_author" content="Kaiwen Sun">
@@ -14,7 +14,7 @@
 <meta name="citation_author" content="Aimin Hao">
 <meta name="description" content="Direct a digital character with text or music. Explore M²Canvas, its aligned motion and music representations, and six text-driven motions and eight dances.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Temporal Aligned 2D Canvas Representations">
+<meta property="og:title" content="M²Canvas: Multimodal-Conditioned Full-Body Motion Generation via Time-Aligned 2D Canvas Representations">
 <meta property="og:description" content="One continuous motion canvas for text-to-motion and music-to-dance generation. Watch the film and explore the research.">
 <link rel="canonical" href="https://lextran.github.io/M2Canvas/">
 <meta property="og:url" content="https://lextran.github.io/M2Canvas/">
@@ -41,7 +41,7 @@
 <main id="overview">
 <section class="hero publication" data-section="hero">
 <div class="wrap has-text-centered">
-<h1><span class="wordmark">M<span>²</span>Canvas</span><span class="subtitle-text">Multimodal-Conditioned Full-Body Motion Generation<br class="wide"> via Temporal Aligned 2D Canvas Representations</span></h1>
+<h1><span class="wordmark">M<span>²</span>Canvas</span><span class="subtitle-text">Multimodal-Conditioned Full-Body Motion Generation<br class="wide"> via Time-Aligned 2D Canvas Representations</span></h1>
 <div class="people">
 <span>Lixing Tan<sup>1</sup></span>
 <span>Yanghao Zhou<sup>2</sup></span>
@@ -118,38 +118,231 @@
 </div>
 <figure class="figure-panel">
 <button class="enlarge" aria-label="Enlarge method figure"><img id="diagram" src="static/images/overview.png" loading="lazy" alt="Training and inference pipeline for the shared autoencoder and flow Transformer"><svg><use href="#expand"/></svg></button>
-<figcaption id="explain">We first train a continuous motion autoencoder and freeze it. During music adaptation, a quarter of every batch contains replayed text examples. At inference, 50 Euler steps transform noise into a motion latent for the decoder.</figcaption>
+<figcaption id="explain">We first train a continuous motion autoencoder and freeze it. During music adaptation, a quarter of every batch contains replayed text examples. Text and noisy motion tokens share one self-attention sequence. Music reaches the motion tokens through cross-attention with Side-time RoPE.</figcaption>
 </figure>
 </section>
 <section id="results" class="band">
 <div class="wrap">
-<p class="section-tag">EVALUATION</p><h2>What the benchmarks measure</h2>
-<div class="prose results-copy"><p>On OmniHuMo-Text, the generated motion retrieves the matching caption more often than AnyMo, while AnyMo has a lower distributional error. For dance, M²Canvas has a lower kinetic FID on both datasets. AnyMo scores higher on beat alignment.</p></div>
-<div class="table-scroll">
+<p class="section-tag">EVALUATION</p><h2>Benchmark results</h2>
+<div class="result-picker" hidden><label for="result-view">View results</label>
+<select id="result-view" aria-controls="result-tables">
+<option value="summary">M²Canvas vs. AnyMo</option>
+<optgroup label="Text to motion">
+<option value="human">HumanML3D</option>
+<option value="kit">KIT-ML</option>
+<option value="text">OmniHuMo-Text</option>
+</optgroup>
+<optgroup label="Music to dance">
+<option value="fine">FineDance</option>
+<option value="music">OmniHuMo-Music</option>
+</optgroup>
+<optgroup label="Ablations">
+<option value="components">Canvas components</option>
+<option value="attention">Music cross-attention</option>
+</optgroup>
+<optgroup label="Reconstruction and user study">
+<option value="reconstruction">Motion reconstruction</option>
+<option value="ratings">FineDance user study</option>
+</optgroup>
+</select></div>
+<div id="result-tables">
+<div data-results="summary">
+<p class="prose results-copy">M²Canvas has the highest top-1 retrieval score on all three text-to-motion benchmarks. On OmniHuMo-Text, AnyMo has a lower FID. For dance, M²Canvas has the lowest kinetic FID on both datasets, while AnyMo scores higher on beat alignment.</p>
+<div class="table-scroll paired" role="region" aria-label="Text to motion" tabindex="0">
 <table class="table is-fullwidth">
 <caption>Text to motion</caption>
-<thead><tr><th rowspan="2">Test set</th><th colspan="2">Retrieval R@1 ↑</th><th colspan="2">FID ↓</th></tr>
-<tr><th>AnyMo</th><th>M²Canvas</th><th>AnyMo</th><th>M²Canvas</th></tr></thead>
+<thead><tr><th rowspan="2" scope="col">Test set</th><th colspan="2" scope="colgroup">Retrieval R@1 ↑</th><th colspan="2" scope="colgroup">FID ↓</th></tr>
+<tr><th scope="col">AnyMo</th><th scope="col">M²Canvas</th><th scope="col">AnyMo</th><th scope="col">M²Canvas</th></tr></thead>
 <tbody>
-<tr><th>HumanML3D</th><td>0.416</td><td><strong>0.557</strong></td><td>3.330</td><td><strong>0.094</strong></td></tr>
-<tr><th>KIT-ML</th><td>0.311</td><td><strong>0.404</strong></td><td>1.735</td><td><strong>0.193</strong></td></tr>
-<tr><th>OmniHuMo-Text</th><td>0.631</td><td><strong>0.827</strong></td><td><strong>0.042</strong></td><td>0.074</td></tr>
-</tbody></table>
+<tr><th scope="row">HumanML3D</th><td>0.416</td><td><strong>0.557</strong></td><td>3.330</td><td><strong>0.094</strong></td></tr>
+<tr><th scope="row">KIT-ML</th><td>0.311</td><td><strong>0.404</strong></td><td>1.735</td><td><strong>0.193</strong></td></tr>
+<tr><th scope="row">OmniHuMo-Text</th><td>0.631</td><td><strong>0.827</strong></td><td><strong>0.042</strong></td><td>0.074</td></tr>
+</tbody></table></div>
+<div class="table-scroll paired" role="region" aria-label="Music to dance" tabindex="0">
 <table class="table is-fullwidth">
 <caption>Music to dance</caption>
-<thead><tr><th rowspan="2">Test set</th><th colspan="2">Kinetic FID ↓</th><th colspan="2">Beat alignment ↑</th></tr>
-<tr><th>AnyMo</th><th>M²Canvas</th><th>AnyMo</th><th>M²Canvas</th></tr></thead>
-<tbody><tr><th>FineDance</th><td>20.815</td><td><strong>10.397</strong></td><td><strong>0.214</strong></td><td>0.194</td></tr>
-<tr><th>OmniHuMo-Music</th><td>18.167</td><td><strong>2.610</strong></td><td><strong>0.213</strong></td><td>0.207</td></tr></tbody></table>
+<thead><tr><th rowspan="2" scope="col">Test set</th><th colspan="2" scope="colgroup">Kinetic FID ↓</th><th colspan="2" scope="colgroup">Beat alignment ↑</th></tr>
+<tr><th scope="col">AnyMo</th><th scope="col">M²Canvas</th><th scope="col">AnyMo</th><th scope="col">M²Canvas</th></tr></thead>
+<tbody>
+<tr><th scope="row">FineDance</th><td>20.815</td><td><strong>10.397</strong></td><td><strong>0.214</strong></td><td>0.194</td></tr>
+<tr><th scope="row">OmniHuMo-Music</th><td>18.167</td><td><strong>3.111</strong></td><td><strong>0.213</strong></td><td>0.207</td></tr>
+</tbody></table></div>
+<p class="note">Tables 1–3. Bold values show the better score in each pair. The two OmniHuMo tasks share one generator with Side-time RoPE. We adapt that model to FineDance. HumanML3D and KIT-ML use the jointly trained text model.</p>
 </div>
-<p class="note">Selected means from Tables 1–3. Compare methods within each row. The HumanML3D and KIT-ML results use a joint text model. The OmniHuMo results use the multimodal model, with further adaptation for FineDance.</p>
+<div data-results="human" hidden>
+<p class="prose results-copy">M²Canvas leads at all three retrieval ranks. MoMask has the lowest FID, and AnyMo produces the most varied motions for a given prompt.</p>
+<div class="table-scroll matrix" role="region" aria-label="HumanML3D" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:800px">
+<caption>HumanML3D</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">R@1 ↑</th><th scope="col">R@2 ↑</th><th scope="col">R@3 ↑</th><th scope="col">FID ↓</th><th scope="col">MM-Dist ↓</th><th scope="col">MModality ↑</th><th scope="col">CLIP score ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reference</th><td>0.501</td><td>0.695</td><td>0.795</td><td>–</td><td>3.249</td><td>–</td><td>0.639</td></tr>
+<tr><th scope="row">MDM</th><td>0.439</td><td>0.631</td><td>0.737</td><td>0.347</td><td>3.608</td><td>2.227</td><td>0.592</td></tr>
+<tr><th scope="row">T2M-GPT</th><td>0.470</td><td>0.659</td><td>0.758</td><td>0.416</td><td>3.493</td><td>1.988</td><td>0.616</td></tr>
+<tr><th scope="row">MMM</th><td>0.487</td><td>0.683</td><td>0.782</td><td>0.132</td><td>3.359</td><td>1.241</td><td>0.635</td></tr>
+<tr><th scope="row">MoMask</th><td>0.504</td><td>0.700</td><td>0.798</td><td><strong>0.044</strong></td><td>3.247</td><td>1.233</td><td>0.645</td></tr>
+<tr><th scope="row">MARDM-SiT</th><td>0.500</td><td>0.695</td><td>0.795</td><td>0.114</td><td>3.270</td><td>2.231</td><td>0.642</td></tr>
+<tr><th scope="row">MoScale</th><td>0.527</td><td>0.719</td><td>0.813</td><td>0.075</td><td>3.123</td><td>0.925</td><td>0.649</td></tr>
+<tr><th scope="row">AnyMo</th><td>0.416</td><td>0.588</td><td>0.685</td><td>3.330</td><td>3.945</td><td><strong>2.251</strong></td><td>0.548</td></tr>
+<tr><th scope="row">M²Canvas</th><td><strong>0.557</strong></td><td><strong>0.749</strong></td><td><strong>0.839</strong></td><td>0.094</td><td><strong>2.974</strong></td><td>1.473</td><td><strong>0.678</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 1. R@1, R@2 and R@3 measure how often the correct match ranks in the top one, two and three. MM-Dist measures text–motion distance. MModality measures variation across motions for the same prompt.</p>
+</div>
+<div data-results="kit" hidden>
+<p class="prose results-copy">M²Canvas has the highest retrieval scores and the lowest FID on KIT-ML. It also shows the least variation across samples generated from the same prompt.</p>
+<div class="table-scroll matrix" role="region" aria-label="KIT-ML" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:800px">
+<caption>KIT-ML</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">R@1 ↑</th><th scope="col">R@2 ↑</th><th scope="col">R@3 ↑</th><th scope="col">FID ↓</th><th scope="col">MM-Dist ↓</th><th scope="col">MModality ↑</th><th scope="col">CLIP score ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reference</th><td>0.380</td><td>0.608</td><td>0.747</td><td>–</td><td>3.327</td><td>–</td><td>0.694</td></tr>
+<tr><th scope="row">MDM</th><td>0.353</td><td>0.557</td><td>0.683</td><td>0.528</td><td>3.962</td><td>1.747</td><td>0.633</td></tr>
+<tr><th scope="row">T2M-GPT</th><td>0.348</td><td>0.555</td><td>0.688</td><td>0.603</td><td>3.753</td><td>1.898</td><td>0.661</td></tr>
+<tr><th scope="row">MMM</th><td>0.363</td><td>0.569</td><td>0.724</td><td>0.478</td><td>3.629</td><td>1.455</td><td>0.660</td></tr>
+<tr><th scope="row">MoMask</th><td>0.368</td><td>0.592</td><td>0.729</td><td>0.407</td><td>3.557</td><td>1.375</td><td>0.671</td></tr>
+<tr><th scope="row">MARDM-SiT</th><td>0.387</td><td>0.610</td><td>0.749</td><td>0.242</td><td>3.374</td><td>1.312</td><td>0.692</td></tr>
+<tr><th scope="row">MoScale</th><td>0.390</td><td>0.617</td><td>0.748</td><td>0.210</td><td>3.327</td><td>0.987</td><td>0.681</td></tr>
+<tr><th scope="row">AnyMo</th><td>0.311</td><td>0.495</td><td>0.615</td><td>1.735</td><td>4.451</td><td><strong>2.828</strong></td><td>0.581</td></tr>
+<tr><th scope="row">M²Canvas</th><td><strong>0.404</strong></td><td><strong>0.630</strong></td><td><strong>0.763</strong></td><td><strong>0.193</strong></td><td><strong>3.290</strong></td><td>0.877</td><td><strong>0.697</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 1. R@1, R@2 and R@3 measure how often the correct match ranks in the top one, two and three. MM-Dist measures text–motion distance. MModality measures variation across motions for the same prompt.</p>
+</div>
+<div data-results="text" hidden>
+<p class="prose results-copy">M²Canvas most often ranks the correct text–motion pair first. AnyMo comes closest to the reference distribution in FID and diversity.</p>
+<div class="table-scroll matrix" role="region" aria-label="OmniHuMo-Text" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:700px">
+<caption>OmniHuMo-Text</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">R@1 ↑</th><th scope="col">R@2 ↑</th><th scope="col">R@3 ↑</th><th scope="col">FID ↓</th><th scope="col">MM-Dist ↓</th><th scope="col">Diversity →</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reference</th><td>0.565</td><td>0.728</td><td>0.811</td><td>–</td><td>1.051</td><td>1.349</td></tr>
+<tr><th scope="row">MARDM-SiT</th><td>0.704</td><td>0.869</td><td>0.931</td><td>0.102</td><td>1.012</td><td><strong>1.351</strong></td></tr>
+<tr><th scope="row">MotionHiFlow</th><td>0.744</td><td>0.891</td><td>0.944</td><td>0.136</td><td>1.006</td><td>1.327</td></tr>
+<tr><th scope="row">AnyMo</th><td>0.631</td><td>0.782</td><td>0.851</td><td><strong>0.042</strong></td><td>1.034</td><td><strong>1.347</strong></td></tr>
+<tr><th scope="row">M²Canvas</th><td><strong>0.827</strong></td><td><strong>0.933</strong></td><td><strong>0.966</strong></td><td>0.074</td><td><strong>0.957</strong></td><td>1.341</td></tr>
+</tbody></table></div>
+<p class="note">Table 2. MARDM-SiT uses seven runs. The other models use 20. For diversity, the arrow points to the reference value as the target.</p>
+</div>
+<div data-results="fine" hidden>
+<p class="prose results-copy">M²Canvas comes closest to the reference diversity and has the lowest kinetic FID. AnyMo most closely aligns motion slowdowns with musical beats.</p>
+<div class="table-scroll matrix" role="region" aria-label="FineDance" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:430px">
+<caption>FineDance</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Kinetic FID ↓</th><th scope="col">BAS ↑</th><th scope="col">Diversity →</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reference</th><td>–</td><td>0.185</td><td>9.703</td></tr>
+<tr><th scope="row">Bailando</th><td>63.647</td><td>0.206</td><td>3.715</td></tr>
+<tr><th scope="row">EDGE</th><td>48.330</td><td>0.182</td><td>4.256</td></tr>
+<tr><th scope="row">FineNet</th><td>51.309</td><td>0.185</td><td>3.993</td></tr>
+<tr><th scope="row">LODGE</th><td>61.655</td><td>0.201</td><td>4.067</td></tr>
+<tr><th scope="row">TeMuDance</th><td>31.227</td><td>0.171</td><td>5.657</td></tr>
+<tr><th scope="row">TCDiff++</th><td>50.264</td><td>0.186</td><td>4.169</td></tr>
+<tr><th scope="row">AnyMo</th><td>20.815</td><td><strong>0.214</strong></td><td>6.114</td></tr>
+<tr><th scope="row">M²Canvas</th><td><strong>10.397</strong></td><td>0.194</td><td><strong>10.573</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 3. Evaluation covers 421 four-second windows from 18 test recordings. Beat Alignment Score (BAS) compares each musical beat with the nearest minimum in joint speed.</p>
+</div>
+<div data-results="music" hidden>
+<p class="prose results-copy">Bailando has the highest beat alignment score. M²Canvas comes closest to the reference diversity and has the lowest kinetic FID. A well-timed pause alone tells us little about the size of the preceding movement.</p>
+<div class="table-scroll matrix" role="region" aria-label="OmniHuMo-Music" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:535px">
+<caption>OmniHuMo-Music</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Kinetic FID ↓</th><th scope="col">BAS ↑</th><th scope="col">MMC ↑</th><th scope="col">Diversity →</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reference</th><td>–</td><td>0.209</td><td>0.338</td><td>9.009</td></tr>
+<tr><th scope="row">Bailando</th><td>178.934</td><td><strong>0.248</strong></td><td>0.340</td><td>9.373</td></tr>
+<tr><th scope="row">EDGE</th><td>30.070</td><td>0.206</td><td>0.337</td><td>4.611</td></tr>
+<tr><th scope="row">FineNet</th><td>29.411</td><td>0.203</td><td>0.338</td><td>4.677</td></tr>
+<tr><th scope="row">LODGE</th><td>57.336</td><td>0.214</td><td><strong>0.341</strong></td><td>3.416</td></tr>
+<tr><th scope="row">TeMuDance</th><td>16.078</td><td>0.192</td><td>0.337</td><td>6.010</td></tr>
+<tr><th scope="row">TCDiff++</th><td>51.751</td><td>0.215</td><td>0.336</td><td>2.507</td></tr>
+<tr><th scope="row">AnyMo</th><td>18.167</td><td>0.213</td><td>0.337</td><td>5.656</td></tr>
+<tr><th scope="row">M²Canvas</th><td><strong>3.111</strong></td><td>0.207</td><td>0.335</td><td><strong>9.327</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 3. Kinetic FID and diversity use all 7,808 test clips. Beat Alignment Score (BAS) and Motion–Music Consistency (MMC) use the 7,807 clips with detected beats. BAS matches music beats to motion, while MMC matches motion beats to music.</p>
+</div>
+<div data-results="components" hidden>
+<p class="prose results-copy">A single canvas brings the root and joints into one decoder. Adding root velocity and acceleration losses then reduces the endpoint error from 91.587 to 28.787 mm. The last two rows use the same motion autoencoder.</p>
+<div class="table-scroll matrix" role="region" aria-label="OmniHuMo component study" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:867px">
+<caption>OmniHuMo component study</caption>
+<thead><tr><th scope="col">Component added</th><th scope="col">MPJPE ↓</th><th scope="col">Root APE ↓</th><th scope="col">Endpoint ↓</th><th scope="col">Text FID ↓</th><th scope="col">R@1 ↑</th><th scope="col">Dance FID ↓</th><th scope="col">BAS ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baseline</th><td>107.450</td><td>103.270</td><td>188.443</td><td>0.094</td><td>0.696</td><td>17.448</td><td>0.208</td></tr>
+<tr><th scope="row">+ Variable length</th><td>98.701</td><td>94.666</td><td>167.907</td><td>0.087</td><td>0.798</td><td>13.551</td><td>0.207</td></tr>
+<tr><th scope="row">+ Root column</th><td>98.782</td><td>94.843</td><td>168.172</td><td>0.088</td><td>0.811</td><td>13.193</td><td>0.205</td></tr>
+<tr><th scope="row">+ Single canvas</th><td>43.299</td><td>40.765</td><td>91.587</td><td>0.118</td><td>0.760</td><td>174.274</td><td><strong>0.224</strong></td></tr>
+<tr><th scope="row">+ Root derivatives</th><td>26.585</td><td>22.347</td><td>28.787</td><td>0.149</td><td>0.774</td><td>12.368</td><td>0.217</td></tr>
+<tr><th scope="row">+ Heading loss</th><td><strong>23.823</strong></td><td><strong>20.487</strong></td><td><strong>28.598</strong></td><td>0.081</td><td>0.819</td><td>15.560</td><td>0.205</td></tr>
+<tr><th scope="row">+ Music attention</th><td><strong>23.823</strong></td><td><strong>20.487</strong></td><td><strong>28.598</strong></td><td><strong>0.074</strong></td><td><strong>0.827</strong></td><td><strong>3.111</strong></td><td>0.207</td></tr>
+</tbody></table></div>
+<p class="note">Table 4. Each row adds one component to the previous row. The first three metrics are in millimeters. The first six rows decode samples from a common music generator, with latent projections for the first three. The final row uses the full model with Side-time RoPE.</p>
+</div>
+<div data-results="attention" hidden>
+<p class="prose results-copy">Side-time RoPE adds a relative-time score alongside content attention. The largest change is in kinetic FID. Beat alignment remains close across the four variants.</p>
+<div class="table-scroll matrix" role="region" aria-label="OmniHuMo-Music attention" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:510px">
+<caption>OmniHuMo-Music attention</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Kinetic FID ↓</th><th scope="col">Diversity →</th><th scope="col">BAS ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain RoPE</th><td>15.449</td><td>11.374</td><td>0.205</td></tr>
+<tr><th scope="row">Resolution RoPE</th><td>14.888</td><td>11.318</td><td>0.206</td></tr>
+<tr><th scope="row">Time–beat RoPE</th><td>14.911</td><td>11.305</td><td>0.205</td></tr>
+<tr><th scope="row">Side-time RoPE</th><td><strong>3.111</strong></td><td><strong>9.327</strong></td><td><strong>0.207</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 5. The first three variants rotate the content queries and keys directly. Side-time RoPE uses additional projections. The reference diversity is 9.009.</p>
+</div>
+<div data-results="reconstruction" hidden>
+<p class="prose results-copy">The M²Canvas VAE has the lowest joint and root position errors across all three datasets. On HumanML3D, AnyMo has a lower reconstruction FID despite a larger root error.</p>
+<div class="table-scroll matrix" role="region" aria-label="HumanML3D" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:558px">
+<caption>HumanML3D</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">MPJPE ↓</th><th scope="col">Root APE ↓</th><th scope="col">Recon. FID ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMM Motion Tokenizer</th><td>115.049</td><td>99.446</td><td>0.082</td></tr>
+<tr><th scope="row">AnyMo Residual FSQ</th><td>116.785</td><td>111.124</td><td><strong>0.030</strong></td></tr>
+<tr><th scope="row">M²Canvas VAE</th><td><strong>35.972</strong></td><td><strong>32.266</strong></td><td>0.045</td></tr>
+</tbody></table></div>
+<div class="table-scroll matrix" role="region" aria-label="KIT-ML" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:558px">
+<caption>KIT-ML</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">MPJPE ↓</th><th scope="col">Root APE ↓</th><th scope="col">Recon. FID ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMM Motion Tokenizer</th><td>235.416</td><td>228.710</td><td>0.358</td></tr>
+<tr><th scope="row">AnyMo Residual FSQ</th><td>173.611</td><td>169.005</td><td>0.068</td></tr>
+<tr><th scope="row">M²Canvas VAE</th><td><strong>45.162</strong></td><td><strong>43.714</strong></td><td><strong>0.028</strong></td></tr>
+</tbody></table></div>
+<div class="table-scroll matrix" role="region" aria-label="OmniHuMo-Text" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:558px">
+<caption>OmniHuMo-Text</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">MPJPE ↓</th><th scope="col">Root APE ↓</th><th scope="col">Recon. FID ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMM Motion Tokenizer</th><td>123.508</td><td>106.986</td><td>0.051</td></tr>
+<tr><th scope="row">AnyMo Residual FSQ</th><td>59.312</td><td>49.867</td><td>0.174</td></tr>
+<tr><th scope="row">M²Canvas VAE</th><td><strong>23.823</strong></td><td><strong>20.487</strong></td><td><strong>0.003</strong></td></tr>
+</tbody></table></div>
+<p class="note">Table 6. We measure mean per-joint position error (MPJPE) and root absolute position error (APE) in millimeters at each dataset’s native frame rate.</p>
+</div>
+<div data-results="ratings" hidden>
+<p class="prose results-copy">Four raters compared dances generated for the same music. They chose M²Canvas more often for both realism and musical consistency against each of the three baselines.</p>
+<div class="table-scroll matrix" role="region" aria-label="FineDance preferences" tabindex="0">
+<table class="table is-fullwidth" style="--table-width:542px">
+<caption>FineDance preferences</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">vs. AnyMo</th><th scope="col">vs. TCDiff++</th><th scope="col">vs. TeMuDance</th></tr></thead>
+<tbody>
+<tr><th scope="row">Realism</th><td>91.7%</td><td>100.0%</td><td>79.2%</td></tr>
+<tr><th scope="row">Musical consistency</th><td>87.5%</td><td>87.5%</td><td>66.7%</td></tr>
+</tbody></table></div>
+<p class="note">Table 7. Percentages include ties in the denominator. Each baseline has six clip pairs and 24 judgments per criterion. The study is exploratory because FineDance was selected for reporting after the ratings were reviewed.</p>
+</div>
+</div>
+<p class="note score-key" hidden>Bold marks the best reported value among models. Arrows indicate whether higher ↑ or lower ↓ scores are better. For diversity (→), values closer to the reference are better. We show point estimates without uncertainty intervals.</p>
 </div></section>
 <section id="citation" data-section="citation" class="prose section-pad">
 <h2>Citation</h2><p class="note">Manuscript citation. We will update this entry when a public identifier is available.</p>
 <div class="bib"><button id="copy">Copy BibTeX</button>
 <pre><code id="bibtex">@unpublished{tanM2Canvas,
   title = {M²Canvas: Multimodal-Conditioned Full-Body Motion Generation
-           via Temporal Aligned 2D Canvas Representations},
+           via Time-Aligned 2D Canvas Representations},
   author = {Tan, Lixing and Zhou, Yanghao and Sun, Kaiwen and Guo, Yuting and
             Xia, Qing and Li, Shuai and Hao, Aimin},
   note = {Research manuscript}

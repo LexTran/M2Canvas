@@ -160,9 +160,9 @@ Original conditioning audio · FineDance
 
 **02:43 · The benchmark**
 
-On OmniHuMo Music, the model achieves a kinetic FID of 2.61, compared with 18.17 for AnyMo. Lower is better.
+On OmniHuMo Music, kinetic FID is 3.111 for our model and 18.167 for AnyMo. Lower is better.
 
-在 OmniHuMo-Music 上，我们的运动学 FID 为 2.61，AnyMo 为 18.17。该指标越低越好。
+在 OmniHuMo-Music 上，我们的运动学 FID 为 3.111，AnyMo 为 18.167。该指标越低越好。
 
 **02:53 · M²Canvas**
 

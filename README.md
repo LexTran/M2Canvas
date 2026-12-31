@@ -1,10 +1,10 @@
 # M²Canvas
 
-**Multimodal-Conditioned Full-Body Motion Generation via Temporal Aligned 2D Canvas Representations**
+**Multimodal-Conditioned Full-Body Motion Generation via Time-Aligned 2D Canvas Representations**
 
 Lixing Tan, Yanghao Zhou, Kaiwen Sun, Yuting Guo, Qing Xia, Shuai Li, and Aimin Hao
 
-[Project page](https://lextran.github.io/M2Canvas/) · [Film](https://lextran.github.io/M2Canvas/#film) · [Motion gallery](https://lextran.github.io/M2Canvas/#gallery)
+[Project page](https://lextran.github.io/M2Canvas/) · [Film](https://lextran.github.io/M2Canvas/#film) · [Motion gallery](https://lextran.github.io/M2Canvas/#gallery) · [Results](https://lextran.github.io/M2Canvas/#results)
 
 M²Canvas generates full-body motion from a text prompt or a piece of music. Explore six text prompts and eight dances, or watch the three-minute film with English and Simplified Chinese captions. A [bilingual transcript](narration.md) is also available.
 

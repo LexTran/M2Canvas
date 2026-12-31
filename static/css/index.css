@@ -201,4 +201,55 @@ video::cue{font-family:Inter,Han,sans-serif;font-size:78%;background:#070914dc;c
 #seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 #waveform:focus-within{outline:2px solid var(--page-link);outline-offset:3px}
 @media(max-width:640px){#bars{height:43px;gap:1px}#waveform{margin:11px 0 5px}}
-
+#results .result-picker{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;font-size:14px;color:var(--muted);font-weight:540}
+.result-picker select{max-width:100%;padding:9px 14px;border:1px solid #d6d9e6;background:white;border-radius:9px;font-size:15px;font-weight:570;cursor:pointer}
+.result-picker select:hover,.result-picker select:focus-visible{border-color:var(--page-link)}
+#results .results-copy{max-width:910px;margin:22px auto 27px;line-height:1.65}
+#result-tables .table-scroll{scrollbar-width:thin;scrollbar-color:#bdc0ce transparent}
+#result-tables .table-scroll+.table-scroll{margin-top:26px}
+#result-tables .table{margin-bottom:0}
+#result-tables .matrix .table{table-layout:auto;min-width:var(--table-width)}
+.matrix .table th:first-child,.matrix .table tbody th{width:auto;position:sticky;left:0;background:var(--soft);text-align:left!important;box-shadow:1px 0 #dcdfe9}
+.matrix .table th,.matrix .table td{padding-inline:8px;white-space:nowrap}
+.matrix .table thead th:not(:first-child){font-size:13px}
+.matrix .table th:first-child{padding-left:0}
+#results .note{margin-top:19px}
+#results .score-key{margin-top:9px}
+@media(max-width:640px){
+ #results .result-picker{gap:9px;margin-top:17px;font-size:13px}
+ .result-picker select{padding:8px;font-size:13px;max-width:67%}
+ #results .results-copy{margin:18px auto 21px}
+ #result-tables .paired .table{min-width:0;table-layout:fixed}
+ #result-tables .paired .table th[rowspan],#result-tables .paired .table tbody th{width:27%;overflow-wrap:anywhere}
+ .paired .table th,.paired .table td{font-size:clamp(11px,3.2vw,13px);padding-block:9px;line-height:1.35}
+ .paired .table thead tr:nth-child(2) th{font-size:clamp(10px,2.86vw,12px);letter-spacing:-.03em}
+ #result-tables .table caption{font-size:20px;padding-bottom:10px}
+ .matrix .table tbody th{max-width:125px;white-space:normal;line-height:1.3}
+ .matrix .table thead th:not(:first-child){font-size:12px}
+}
+#result-tables .matrix caption{position:sticky;left:0;width:min(100%,910px);white-space:normal}
+#result-tables .matrix.wide-table caption:after{content:'Scroll for more  →';font:500 12px/1.7 Inter,Arial,sans-serif;display:block;color:var(--page-link);letter-spacing:0;margin-top:3px}
+@media(max-width:640px){
+ #result-tables .matrix .table{font-size:12px}
+ #result-tables .matrix th,#result-tables .matrix td{padding-inline:5px;line-height:1.35}
+ #result-tables .matrix th:first-child{padding-left:0}
+ #result-tables .matrix thead th{font-size:11.5px;white-space:normal}
+ #result-tables .matrix.wide-table caption{max-width:calc(100vw - 34px)}
+ #result-tables [data-results="fine"] .table,#result-tables [data-results="attention"] .table,
+ #result-tables [data-results="reconstruction"] .table,#result-tables [data-results="ratings"] .table{min-width:0;table-layout:fixed}
+ #result-tables .matrix:not(.wide-table) th:first-child{width:32%}
+ #result-tables .matrix:not(.wide-table) th{padding-inline:2px;overflow-wrap:anywhere}
+ #result-tables [data-results="music"] .table{min-width:385px}
+ #result-tables [data-results="components"] .table{min-width:702px}
+ #result-tables [data-results="human"] .table,#result-tables [data-results="kit"] .table{min-width:610px}
+ #result-tables [data-results="text"] .table{min-width:555px}
+}
+@media(min-width:370px) and (max-width:640px){
+ #result-tables [data-results="music"] .table{min-width:0;table-layout:fixed}
+ #result-tables [data-results="music"] th:first-child{width:24%}
+ #result-tables [data-results="music"] th:nth-child(2){width:22%}
+ #result-tables [data-results="music"] td{padding-inline:2px}
+}
+@media(max-width:640px){
+ #result-tables [data-results="ratings"] thead th:not(:first-child){text-wrap:balance}
+}

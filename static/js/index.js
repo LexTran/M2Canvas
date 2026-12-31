@@ -145,7 +145,7 @@ updateRow(3);
 const diagrams={
  overview:['Training and inference with the shared autoencoder and flow Transformer',$('#explain').textContent],
  motivation:['Pose vectors in MDM and EDGE, discrete tokens in AnyMo and continuous motion and music canvases in M²Canvas','MDM and EDGE use pose vectors with different frame rates and dimensions. AnyMo maps motion to discrete tokens. M²Canvas places motion and music on a shared time axis and generates both limb movements and the global path.'],
- canvas:['Motion and music canvases with white lines marking the same instant in both grids','Each motion row encodes 21 joints, root position and heading. At the same instant, the red and green channels of the music canvas each store 256 audio features. The blue channel stays at zero.'],
+ canvas:['Motion and music canvases with white lines marking the same instant in both grids','The motion canvas maps x, y and z coordinates to red, green and blue. Each row of the music canvas stores 512 audio features in 256 pairs. Column j holds features j and j + 256 in red and green, with blue set to zero.'],
  root:['Decoded and reference root paths with first differences, second differences and changes in heading','The trajectory loss compares displacement, changes in velocity and wrapped heading differences. Across the angle boundary, a change from +179° to −179° counts as a 2° turn.']
 };
 $$('[data-diagram]').forEach(b=>b.onclick=()=>{
@@ -154,6 +154,26 @@ $$('[data-diagram]').forEach(b=>b.onclick=()=>{
  $('#diagram').src='static/images/'+name+'.png';
  $('#diagram').alt=diagrams[name][0];$('#explain').textContent=diagrams[name][1];
 });
+const resultView = $('#result-view');
+function showResults() {
+  const key = resultView.value;
+  $$('[data-results]').forEach(panel => {
+    panel.hidden = panel.dataset.results !== key;
+    if (!panel.hidden) panel.querySelectorAll('.table-scroll').forEach(el => { el.scrollLeft = 0; });
+  });
+  $('.score-key').hidden = key === 'summary' || key === 'ratings';
+}
+const wideResults = $$('.matrix');
+function markWide(el) {
+  const overflow = el.scrollWidth > el.clientWidth + 1;
+  el.classList.toggle('wide-table', overflow);
+  el.tabIndex = overflow ? 0 : -1;
+}
+const observeWidths = new ResizeObserver(entries => entries.forEach(e => markWide(e.target)));
+wideResults.forEach(el => observeWidths.observe(el));
+resultView.addEventListener('change', showResults);
+$('.result-picker').hidden = false;
+showResults();
 const dialog=$('#lightbox');
 $('.enlarge').onclick=()=>{
  $('#large').src=$('#diagram').src;$('#large').alt=$('#diagram').alt;

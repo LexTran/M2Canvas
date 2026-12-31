@@ -129,11 +129,11 @@ Now watch the character raise the right arm and point forward.
 00:02:27.167 --> 00:02:31.016
 For these next clips, listen to the music that conditioned each dance.
 
-00:02:43.857 --> 00:02:49.702
-On OmniHuMo Music, the model achieves a kinetic FID of 2.61,
+00:02:43.857 --> 00:02:49.505
+On OmniHuMo Music, kinetic FID is 3.111 for our model
 
-00:02:49.717 --> 00:02:53.492
-compared with 18.17 for AnyMo. Lower is better.
+00:02:49.520 --> 00:02:53.170
+and 18.167 for AnyMo. Lower is better.
 
 00:02:54.357 --> 00:02:57.364
 One canvas for motion. Two ways to direct it.
